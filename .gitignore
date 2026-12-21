@@ -1,0 +1,5 @@
+# 빌드 결과물 (build.ps1)
+skills/rendiff/bin/
+dist/
+
+*.exe
