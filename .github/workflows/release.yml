@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build & Package
+        run: |
+          mkdir -p dist
+          package() {
+            local os="$1" arch="$2" label="$3" exe="$4"
+            local stage="dist/stage-$label/rendiff"
+            mkdir -p "$stage/bin/$os-$arch"
+            cp skills/rendiff/SKILL.md "$stage/"
+            GOOS="$os" GOARCH="$arch" CGO_ENABLED=0 \
+              go build -trimpath -ldflags '-s -w' -o "$stage/bin/$os-$arch/$exe" .
+            chmod +x "$stage/bin/$os-$arch/$exe"
+            (cd "dist/stage-$label" && zip -r "../rendiff-$label.zip" rendiff)
+          }
+          package windows amd64 windows-x64 rendiff.exe
+          package darwin  arm64 macos-apple-silicon rendiff
+          package darwin  amd64 macos-intel rendiff
+          package linux   amd64 linux-x64 rendiff
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/rendiff-*.zip --generate-notes

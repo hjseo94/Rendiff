@@ -38,14 +38,20 @@ AI 에이전트(Claude Code · Codex · Antigravity)의 스킬(`/rendiff`)로 �
 
 ### 1. AI 에이전트 스킬로 설치
 
-[`skills/rendiff`](skills/rendiff) 폴더를 사용하는 에이전트의 스킬 경로에 복사하면 끝입니다.
-실행 파일은 저장소에 포함하지 않으므로, 복사 전 [빌드](#빌드)로 `skills/rendiff/bin/`에 바이너리를 생성하세요.
+[Releases](https://github.com/hjseo94/Rendiff/releases)에서 본인 OS에 맞는 zip 파일을 내려받아 압축을 푼 뒤, `rendiff` 폴더를 사용하는 에이전트의 스킬 경로에 복사하면 끝입니다. *(Go 설치 불필요)*
+
+- `rendiff-windows-x64.zip` — Windows
+- `rendiff-macos-apple-silicon.zip` — macOS (Apple Silicon)
+- `rendiff-macos-intel.zip` — macOS (Intel)
+- `rendiff-linux-x64.zip` — Linux / WSL
 
 | 에이전트 | 복사할 위치 |
 |---|---|
 | Claude Code | `~/.claude/skills/rendiff` |
 | Codex | `~/.codex/skills/rendiff` (버전에 따라 `~/.agents/skills/rendiff`) |
 | Antigravity | `~/.gemini/config/skills/rendiff` |
+
+*(직접 소스에서 빌드하려면 아래 [빌드](#빌드)를 참고하세요.)*
 
 ### 2. 터미널(CLI)에서 직접 쓰기
 
@@ -162,10 +168,16 @@ rendiff/
 Go 1.26 이상이 필요합니다([`go.mod`](go.mod) 기준).
 
 ```powershell
+# Windows (테스트 + 4개 OS/아키텍처 일괄 빌드)
 pwsh ./build.ps1
 ```
 
-테스트(`go test ./...`) 통과 후 4개 OS/아키텍처용 단일 실행 파일을 `skills/rendiff/bin/`에 생성합니다.
+```bash
+# macOS / Linux (현재 OS용 단일 빌드)
+go test ./... && go build -trimpath -ldflags '-s -w' -o rendiff .
+```
+
+`build.ps1`은 테스트(`go test ./...`) 통과 후 4개 OS/아키텍처용 단일 실행 파일을 `skills/rendiff/bin/`에 생성합니다.
 `web/` 파일도 `//go:embed`로 실행 파일에 들어가므로, `web/`만 수정해도 다시 빌드해야 합니다.
 
 ---
