@@ -8,6 +8,10 @@
 AI 에이전트(Claude Code · Codex · Antigravity)의 스킬(`/rendiff`)로 문서 변경을 리뷰하고, 필요하면 터미널 CLI로도 직접 실행할 수 있습니다.
 외부 런타임 없이 OS별 단일 실행 파일 하나로 동작하며, 결과는 인터넷 없이 열리는 **단일 HTML 리포트**로 생성됩니다.
 
+<p align="center">
+  <img src="docs/images/markdown-diff.png" alt="Markdown 렌더링 diff 및 리뷰 피드백 화면" width="85%">
+</p>
+
 ## 지원 포맷
 
 | 포맷 | 확장자 | 비교 방식 |
@@ -26,6 +30,11 @@ AI 에이전트(Claude Code · Codex · Antigravity)의 스킬(`/rendiff`)로 �
 - **렌더링 보기 & 소스 보기**: 문단·표 셀·리스트 항목을 렌더링된 문서 그대로 단어 단위 비교하거나, 원문 소스를 단어 단위로 비교
 - **통합 / 분할 보기**: 변경을 한 흐름으로 보거나 이전·이후를 좌우로 나란히 비교
 - **Mermaid 다이어그램 구조 diff**: 독립 `.mmd`/`.mermaid` 파일과 Markdown/HTML 내 Mermaid 블록을 SVG로 렌더링하고, `flowchart`/`graph` · `sequenceDiagram` · `classDiagram`의 추가·삭제·수정 요소(노드·엣지·메시지·멤버)를 색상으로 강조 *(그 외 다이어그램은 렌더링 + 인라인 소스 diff 제공)*
+
+  <p align="center">
+    <img src="docs/images/mermaid-diff.png" alt="Mermaid 다이어그램 구조 diff 화면" width="85%">
+  </p>
+
 - **리뷰 피드백 루프**: 바뀐 블록마다 `Revert` / `Comment`를 남기고 `Copy feedback`으로 복사해 에이전트 대화창에 붙여 넣으면 바로 수정 반영
 - **탐색 · 편의 기능**:
   - 단축키: `N` 다음 변경으로 이동 · `B` 왼쪽 바뀐 문서 목록 접기/펼치기
